@@ -1,7 +1,7 @@
 Summary: A utility for getting files from remote servers (FTP, HTTP, and others)
 Name: curl
 Version: 7.76.1
-Release: 29%{?dist}.1
+Release: 29.1%{?dist}.1
 License: MIT
 Source: https://curl.se/download/%{name}-%{version}.tar.xz
 
@@ -121,6 +121,24 @@ Patch102: 0102-curl-7.36.0-debug.patch
 
 # prevent valgrind from reporting false positives on x86_64
 Patch105: 0105-curl-7.63.0-lib1560-valgrind.patch
+# CVE-2024-7264 - upstream fix 27959ecc, adapted to 7.76.1 (lib/x509asn1.c, returns NULL,
+#   includes the digit-scan rewrite the fix builds on, no unit test); Rocky ships no patch:
+#   https://github.com/curl/curl/commit/27959ecce75cdb2809c0bdb3286e60e08fadb519.patch
+Patch106: curl-7.76.1-CVE-2024-7264.patch
+# CVE-2026-1965 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0007-curl-7.76.1-CVE-2026-1965.patch
+Patch107: curl-7.76.1-CVE-2026-1965.patch
+# CVE-2026-3783 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0008-curl-7.76.1-CVE-2026-3783.patch
+Patch108: curl-7.76.1-CVE-2026-3783.patch
+# CVE-2025-14524 - adapted from github.com: https://github.com/curl/curl/commit/1a822275d333dc6da6043497160fd04c8fa48640.patch (context lines adapted to the target tree)
+Patch109: curl-7.76.1-CVE-2025-14524.patch
+# CVE-2025-15079 - adapted from github.com: https://github.com/curl/curl/commit/adca486c125d9a6d9565b9607a19dce803a8b479.patch (receiver renamed from `sshc` to `ssh` for the 7.76.1 baseline)
+Patch110: curl-7.76.1-CVE-2025-15079.patch
+# CVE-2025-15224 - adapted from github.com: https://github.com/curl/curl/commit/16d5f2a5660c61cc27bd5f1c7f512391d1c927aa.patch (context and indentation adapted to the target tree)
+Patch111: curl-7.76.1-CVE-2025-15224.patch
+# CVE-2026-8286 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0045-curl-7.76.1-CVE-2026-8286.patch
+Patch112: curl-7.76.1-CVE-2026-8286.patch
+# CVE-2026-9547 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0044-curl-7.76.1-CVE-2026-9547.patch
+Patch113: curl-7.76.1-CVE-2026-9547.patch
 
 Provides: curl-full = %{version}-%{release}
 Provides: webclient
@@ -329,6 +347,14 @@ be installed.
 %patch101 -p1
 %patch102 -p1
 %patch105 -p1
+%patch106 -p1
+%patch107 -p1
+%patch108 -p1
+%patch109 -p1
+%patch110 -p1
+%patch111 -p1
+%patch112 -p1
+%patch113 -p1
 
 # disable test 1112 (#565305), test 1455 (occasionally fails with 'bind failed
 # with errno 98: Address already in use' in Koji environment), and test 1801
@@ -549,6 +575,16 @@ rm -f ${RPM_BUILD_ROOT}%{_libdir}/libcurl.la
 %{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 %changelog
+* Sat Aug 29 2026 Jason Rodriguez <jrodriguez@ciq.com> - 7.76.1-29.1.1
+- Fix CVE-2024-7264
+- Fix CVE-2026-1965
+- Fix CVE-2026-3783
+- Fix CVE-2025-14524
+- Fix CVE-2025-15079
+- Fix CVE-2025-15224
+- Fix CVE-2026-8286
+- Fix CVE-2026-9547
+
 * Thu Jun 6 2024 Jacek Migacz <jmigacz@redhat.com> - 7.76.1-29.el9_4.1
 - provide common cleanup method for push headers (CVE-2024-2398)
 
