@@ -1,7 +1,7 @@
 Summary: A utility for getting files from remote servers (FTP, HTTP, and others)
 Name: curl
 Version: 7.76.1
-Release: 29.1%{?dist}.1
+Release: 29.3%{?dist}.1
 License: MIT
 Source: https://curl.se/download/%{name}-%{version}.tar.xz
 
@@ -139,6 +139,18 @@ Patch111: curl-7.76.1-CVE-2025-15224.patch
 Patch112: curl-7.76.1-CVE-2026-8286.patch
 # CVE-2026-9547 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0044-curl-7.76.1-CVE-2026-9547.patch
 Patch113: curl-7.76.1-CVE-2026-9547.patch
+# CVE-2026-8927 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0048-curl-7.76.1-CVE-2026-8927.patch
+Patch114: curl-7.76.1-CVE-2026-8927.patch
+# CVE-2026-8932 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0052-curl-7.76.1-CVE-2026-8932.patch
+Patch115: curl-7.76.1-CVE-2026-8932.patch
+# CVE-2026-8458 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0049-curl-7.76.1-CVE-2026-8458.patch
+Patch116: curl-7.76.1-CVE-2026-8458.patch
+# CVE-2026-9080 - adapted from github.com: https://github.com/curl/curl/commit/5ab34cba42e4ee4282fe8bab43f311d51b9bf9bd.patch (multi_ev.c fix ported to singlesocket() in lib/multi.c)
+Patch117: curl-7.76.1-CVE-2026-9080.patch
+# CVE-2026-8924 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0050-curl-7.76.1-CVE-2026-8924.patch
+Patch118: curl-7.76.1-CVE-2026-8924.patch
+# CVE-2026-11856 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/curl/-/raw/810b7aabccb0137a1857ee2731cd05b149d01b36/SOURCES/0051-curl-7.76.1-CVE-2026-11856.patch
+Patch119: curl-7.76.1-CVE-2026-11856.patch
 
 Provides: curl-full = %{version}-%{release}
 Provides: webclient
@@ -355,11 +367,20 @@ be installed.
 %patch111 -p1
 %patch112 -p1
 %patch113 -p1
+%patch114 -p1
+%patch115 -p1
+%patch116 -p1
+%patch117 -p1
+%patch118 -p1
+%patch119 -p1
 
 # disable test 1112 (#565305), test 1455 (occasionally fails with 'bind failed
 # with errno 98: Address already in use' in Koji environment), and test 1801
 # <https://github.com/bagder/curl/commit/21e82bd6#commitcomment-12226582>
 printf "1112\n1455\n1592\n1801\n" >> tests/data/DISABLED
+
+# tarball's stunnel test certs expired 2026-12-06; the TLS tests using them cannot run
+printf "310\n2034\n2035\n2037\n2038\n2041\n2042\n3000\n" >> tests/data/DISABLED
 
 # disable test 1319 on ppc64 (server times out)
 %ifarch ppc64
@@ -575,6 +596,16 @@ rm -f ${RPM_BUILD_ROOT}%{_libdir}/libcurl.la
 %{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 %changelog
+* Sun Dec 06 2026 pmp <packager@ciq.com> - 7.76.1-29.3.1
+- Fix CVE-2026-8924
+- Fix CVE-2026-11856
+
+* Tue Nov 17 2026 pmp <packager@ciq.com> - 7.76.1-29.2.1
+- Fix CVE-2026-8927
+- Fix CVE-2026-8932
+- Fix CVE-2026-8458
+- Fix CVE-2026-9080
+
 * Sat Aug 29 2026 Jason Rodriguez <jrodriguez@ciq.com> - 7.76.1-29.1.1
 - Fix CVE-2024-7264
 - Fix CVE-2026-1965
