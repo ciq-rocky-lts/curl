@@ -1,7 +1,7 @@
 Summary: A utility for getting files from remote servers (FTP, HTTP, and others)
 Name: curl
 Version: 8.12.1
-Release: 4.2%{?dist}.4
+Release: 4.3%{?dist}.4
 License: curl
 Source0: https://curl.se/download/%{name}-%{version}.tar.xz
 Source1: https://curl.se/download/%{name}-%{version}.tar.xz.asc
@@ -56,6 +56,8 @@ Patch107: curl-8.12.1-CVE-2026-8458.patch
 Patch108: curl-8.12.1-CVE-2026-8932.patch
 # CVE-2026-9079 - verbatim from Rocky Linux: https://dl.rockylinux.org/vault/rocky/10.2/BaseOS/source/tree/Packages/c/curl-8.12.1-4.el10_2.6.src.rpm
 Patch109: curl-8.12.1-CVE-2026-9079.patch
+# CVE-2026-92392 - verbatim from Rocky Linux: https://dl.rockylinux.org/vault/rocky/10.2/BaseOS/source/tree/Packages/c/curl-8.12.1-4.el10_2.8.src.rpm
+Patch110: 0022-curl-8.12.1-CVE-2026-92392.patch
 
 Provides: curl-full = %{version}-%{release}
 # do not fail when trying to install curl-minimal after drop
@@ -433,6 +435,9 @@ rm -f ${RPM_BUILD_ROOT}%{_libdir}/libcurl.la
 %{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 8.12.1-4.3.4
+- Fix CVE-2026-92392
+
 * Mon Dec 07 2026 pmp <packager@ciq.com> - 8.12.1-4.2.4
 - Fix CVE-2026-8932
 - Fix CVE-2026-9079
